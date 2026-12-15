@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一同看_多人同步观影平台_影视一起看推荐</title>
+<meta name="description" content="一同看是面向家庭与好友的多人同步观影平台，支持一起看剧、电影与综艺，记录片单、收藏与观影时光，让距离不再是陪伴的阻碍。">
+<meta name="keywords" content="一同看,一起看电影,多人同步观影,影视一起看,同步看剧,线上观影房间">
+<meta name="theme-color" content="#1a6f6a">
+<link rel="canonical" href="https://www.yitongkan.example/">
+<meta property="og:title" content="一同看_多人同步观影平台_影视一起看推荐">
+<meta property="og:description" content="一同看是面向家庭与好友的多人同步观影平台，支持一起看剧、电影与综艺，记录片单、收藏与观影时光。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1a6f6a;
+  --brand-dark:#114d4a;
+  --brand-soft:#e6f4f2;
+  --accent:#e2723d;
+  --accent-soft:#fdeee6;
+  --ink:#1d2b2a;
+  --ink-2:#44585a;
+  --line:#d7e2e1;
+  --bg:#f7faf9;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(17,77,74,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+::selection{background:var(--brand);color:#fff;}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;}
+p{margin:0 0 1em;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(247,250,249,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  justify-content:space-between;
+  padding:.7rem 0;
+}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.05em;
+  color:var(--brand-dark);
+  display:flex;align-items:center;gap:.5rem;
+  white-space:nowrap;
+}
+.logo .dot{
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#3fd0c4,#114d4a);
+  box-shadow:0 0 0 4px var(--brand-soft);
+}
+.logo:hover{text-decoration:none;color:var(--brand);}
+.main-nav ul{
+  display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;
+  flex-wrap:wrap;
+}
+.main-nav a{
+  font-size:.95rem;color:var(--ink-2);font-weight:500;
+  padding:.35rem .2rem;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{color:var(--brand-dark);border-color:var(--accent);text-decoration:none;}
+.header-actions{display:flex;align-items:center;gap:.5rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border:1px solid transparent;border-radius:999px;
+  padding:.6rem 1.2rem;font-size:.92rem;font-weight:600;
+  cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  background:var(--brand);color:#fff;
+}
+.btn:hover{background:var(--brand-dark);color:#fff;text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow);}
+.btn.ghost{background:transparent;color:var(--brand-dark);border-color:var(--line);}
+.btn.ghost:hover{background:var(--brand-soft);color:var(--brand-dark);}
+.btn.accent{background:var(--accent);}
+.btn.accent:hover{background:#c85f2d;}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid var(--line);
+  border-radius:10px;padding:.5rem .65rem;cursor:pointer;color:var(--brand-dark);
+  font-size:1rem;line-height:1;
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#114d4a 0%,#1a6f6a 55%,#2f8d85 100%);
+  color:#fff;padding:4.5rem 0 4rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;
+  width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;
+  position:relative;z-index:1;
+}
+.hero h1{
+  font-size:clamp(2rem,4.4vw,3.15rem);
+  font-weight:800;letter-spacing:.01em;margin-bottom:.5em;
+}
+.hero h1 span{color:#ffd9c2;}
+.hero p{color:#dcf0ed;font-size:1.05rem;max-width:38em;}
+.hero-tags{display:flex;gap:.55rem;flex-wrap:wrap;margin:1.4rem 0 1.8rem;}
+.tag{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:.3rem .85rem;font-size:.84rem;color:#eaf7f5;
+}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5);}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.16);color:#fff;}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.4rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{font-size:1rem;color:#ffd9c2;margin-bottom:.8rem;letter-spacing:.04em;}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;}
+.hero-card li{
+  display:flex;justify-content:space-between;gap:1rem;
+  font-size:.92rem;color:#e9f7f5;border-bottom:1px dashed rgba(255,255,255,.25);padding-bottom:.6rem;
+}
+.hero-card li:last-child{border-bottom:0;padding-bottom:0;}
+.hero-card .em{color:#ffd9c2;font-weight:700;}
+
+/* section base */
+section{padding:3.6rem 0;}
+.section-head{max-width:56em;margin-bottom:2rem;}
+.section-head .eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.5rem,2.6vw,2.05rem);color:var(--brand-dark);}
+.section-head p{color:var(--ink-2);margin:0;}
+.alt{background:var(--white);}
+
+/* filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin-bottom:1.6rem;padding:1rem;background:var(--white);
+  border:1px solid var(--line);border-radius:var(--radius);
+}
+.filter-bar .label{font-size:.88rem;color:var(--ink-2);font-weight:600;}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);
+  border-radius:999px;padding:.4rem 1rem;font-size:.88rem;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{
+  margin-left:auto;display:flex;gap:.4rem;align-items:center;
+}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;
+  font-size:.9rem;min-width:12rem;font-family:inherit;color:var(--ink);
+  background:var(--bg);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft);}
+.search-msg{
+  font-size:.86rem;color:var(--ink-2);margin:-.6rem 0 1.2rem;
+  min-height:1.4em;
+}
+
+/* cards */
+.card-grid{
+  display:grid;gap:1.4rem;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--brand);
+}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--brand-soft);}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.card:hover .card-media img{transform:scale(1.06);}
+.card-badge{
+  position:absolute;left:.7rem;top:.7rem;
+  background:rgba(17,77,74,.86);color:#fff;font-size:.74rem;font-weight:600;
+  border-radius:999px;padding:.2rem .65rem;letter-spacing:.03em;
+}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;flex:1;}
+.card-body h3{font-size:1.05rem;color:var(--brand-dark);margin-bottom:.4rem;}
+.card-body p{font-size:.9rem;color:var(--ink-2);margin:0 0 .9rem;flex:1;}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:var(--ink-2);}
+.card-actions{display:flex;gap:.5rem;margin-top:.8rem;}
+.mini-btn{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);
+  border-radius:999px;padding:.32rem .8rem;font-size:.82rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .18s;
+  font-family:inherit;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft);}
+.mini-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#c85f2d;}
+.mini-btn.saved{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* feature list */
+.feature-grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.feature{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;
+}
+.feature .num{
+  font-size:.8rem;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:.5rem;
+}
+.feature h3{font-size:1.1rem;color:var(--brand-dark);}
+.feature p{font-size:.93rem;color:var(--ink-2);margin:0;}
+
+/* steps */
+.steps{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:step;}
+.step{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.3rem;position:relative;counter-increment:step;
+}
+.step::before{
+  content:counter(step,decimal-leading-zero);
+  font-size:1.6rem;font-weight:800;color:var(--brand-soft);
+  display:block;margin-bottom:.4rem;
+}
+.step h3{font-size:1.02rem;color:var(--brand-dark);}
+.step p{font-size:.92rem;color:var(--ink-2);margin:0;}
+
+/* story / split */
+.split{
+  display:grid;gap:2.2rem;grid-template-columns:1fr 1fr;align-items:center;
+}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.split figcaption{font-size:.82rem;color:var(--ink-2);padding:.7rem .9rem;background:var(--white);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);}
+.split h2{color:var(--brand-dark);}
+.split ul{padding-left:1.1rem;color:var(--ink-2);}
+.split li{margin-bottom:.5em;}
+
+/* quote */
+.voice-grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.voice{
+  background:var(--brand-soft);border-radius:var(--radius);padding:1.5rem;
+  border:1px solid #cfe6e3;
+}
+.voice p{font-size:.95rem;color:var(--ink);font-style:italic;}
+.voice .who{font-size:.85rem;color:var(--brand-dark);font-weight:700;font-style:normal;}
+
+/* faq */
+.faq{max-width:52rem;}
+.faq-item{
+  background:var(--white);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:.8rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:600;color:var(--brand-dark);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q .plus{color:var(--accent);font-size:1.2rem;transition:transform .25s;flex:none;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .32s ease;
+  padding:0 1.2rem;color:var(--ink-2);font-size:.93rem;
+}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:1.1rem;}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,#114d4a,#1a6f6a);
+  color:#fff;border-radius:var(--radius);padding:2.6rem;
+  display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;
+}
+.cta h2{color:#fff;margin-bottom:.3em;}
+.cta p{color:#d7efec;margin:0;max-width:34em;}
+.cta .btn{background:#fff;color:var(--brand-dark);}
+.cta .btn:hover{background:#ffd9c2;color:#8a3f1c;}
+
+/* footer */
+.site-footer{
+  background:#0e3f3d;color:#c6e3e0;padding:3rem 0 1.6rem;margin-top:1rem;
+}
+.footer-grid{display:grid;gap:2rem;grid-template-columns:1.4fr 1fr 1fr 1fr;}
+.site-footer h4{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;}
+.site-footer li{margin-bottom:.45rem;font-size:.9rem;}
+.site-footer a{color:#c6e3e0;}
+.site-footer a:hover{color:#ffd9c2;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:2rem;padding-top:1.2rem;
+  font-size:.84rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+  color:#93c2be;
+}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:all .28s;
+}
+.to-top.show{opacity:1;visibility:visible;}
+.to-top:hover{background:var(--accent);}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#0e3f3d;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;z-index:90;opacity:0;visibility:hidden;transition:all .28s;
+  box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(14,63,61,.55);z-index:80;
+  display:none;align-items:center;justify-content:center;padding:1.2rem;
+}
+.modal-mask.open{display:flex;}
+.modal{
+  background:var(--white);border-radius:var(--radius);max-width:34rem;width:100%;
+  padding:1.8rem;box-shadow:var(--shadow);max-height:88vh;overflow:auto;
+}
+.modal h3{color:var(--brand-dark);}
+.modal .close{
+  float:right;border:0;background:var(--bg);border-radius:50%;
+  width:34px;height:34px;cursor:pointer;font-size:1.05rem;color:var(--ink-2);
+}
+.modal .close:hover{background:var(--accent-soft);color:var(--accent);}
+.subscribe-form{display:grid;gap:.8rem;margin-top:1rem;}
+.subscribe-form input,.subscribe-form textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;
+  font-family:inherit;font-size:.92rem;color:var(--ink);background:var(--bg);
+}
+.subscribe-form input:focus,.subscribe-form textarea:focus{
+  border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft);
+}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .split{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--white);border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);
+    display:none;padding:.6rem 4vw 1rem;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.2rem;}
+  .main-nav a{display:block;padding:.65rem .2rem;border-bottom:1px solid var(--line);}
+  .header-actions .btn{padding:.5rem .95rem;font-size:.85rem;}
+  section{padding:2.6rem 0;}
+  .hero{padding:3.2rem 0 3rem;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{width:100%;min-width:0;}
+  .cta{padding:1.8rem;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (max-width:480px){
+  .card-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:1.85rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="一同看 首页"><span class="dot" aria-hidden="true"></span>一同看</a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开或收起导航" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#rooms">观影房间</a></li>
+        <li><a href="#features">核心功能</a></li>
+        <li><a href="#howto">使用流程</a></li>
+        <li><a href="#stories">观众故事</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="btn accent" id="openModal">预约体验</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>一同看，让想念的人在<span>同一个夜晚</span>看同一部片</h1>
+        <p>相隔两座城市、跨越不同时区，也能在同一秒按下播放键。一同看是面向家庭与好友的多人同步观影平台，把进度条、弹幕、语音和情绪一起搬进同一间线上放映厅，让陪伴这件事不再受距离约束。</p>
+        <div class="hero-tags" aria-label="一同看适用场景">
+          <span class="tag">异地情侣同步看剧</span>
+          <span class="tag">家庭周末放映</span>
+          <span class="tag">好友综艺陪看</span>
+          <span class="tag">观影片单共享</span>
+        </div>
+        <div class="hero-btns">
+          <a href="#rooms" class="btn">浏览观影房间</a>
+          <a href="#howto" class="btn ghost">三步开始一起看</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="今晚热门放映厅">
+        <h3>今晚正在放映</h3>
+        <ul>
+          <li><span>《长夜灯塔》第 6 集</span><span class="em">18 人同看</span></li>
+          <li><span>《海边的第一百天》电影版</span><span class="em">32 人同看</span></li>
+          <li><span>《厨房里的四季》慢综艺</span><span class="em">24 人同看</span></li>
+          <li><span>《旧胶片放映夜》经典专场</span><span class="em">41 人同看</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="rooms">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Rooms</span>
+        <h2>一起看的热门房间与片单</h2>
+        <p>每一间房间都对应一种观看心情。你可以按题材筛选，也可以直接搜索片名关键词，找到正在等你的那群人，然后一同看下去。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="片单筛选">
+        <span class="label">题材</span>
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="drama">剧集</button>
+        <button class="chip" data-filter="movie">电影</button>
+        <button class="chip" data-filter="variety">综艺</button>
+        <button class="chip" data-filter="classic">经典</button>
+        <div class="search-box">
+          <label for="roomSearch" class="label">搜索</label>
+          <input type="search" id="roomSearch" placeholder="输入片名或关键词" autocomplete="off">
+        </div>
+      </div>
+      <p class="search-msg" id="searchMsg" role="status" aria-live="polite"></p>
+
+      <div class="card-grid" id="roomGrid">
+
+        <article class="card" data-cat="drama" data-title="长夜灯塔 悬疑剧集 一同看">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=640&q=70" alt="一群朋友在同一间线上放映厅一同看悬疑剧集《长夜灯塔》" loading="lazy">
+            <span class="card-badge">剧集 · 悬疑</span>
+          </div>
+          <div class="card-body">
+            <h3>长夜灯塔 · 悬疑追更房</h3>
+            <p>每周固定时间一同看更新，房间内保留“猜凶手”投票板，进度严格同步，剧情讨论不剧透。</p>
+            <div class="card-meta"><span>进度同步：精确到帧</span><span>氛围：安静</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="128">♥ 喜欢 <span class="n">128</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie" data-title="海边的第一百天 电影 一同看">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=640&q=70" alt="海边的第一百天电影房间封面，观众一同看海边题材影片" loading="lazy">
+            <span class="card-badge">电影 · 治愈</span>
+          </div>
+          <div class="card-body">
+            <h3>海边的第一百天</h3>
+            <p>一部关于告别与重逢的长片。适合家人一同看，房间提供片尾倒计时与观后留言板，光影散去后还能聊聊。</p>
+            <div class="card-meta"><span>片长：112 分钟</span><span>氛围：温暖</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="96">♥ 喜欢 <span class="n">96</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="variety" data-title="厨房里的四季 慢综艺 一同看">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=640&q=70" alt="慢综艺《厨房里的四季》房间画面，家人一同看节目并记录菜谱" loading="lazy">
+            <span class="card-badge">综艺 · 生活</span>
+          </div>
+          <div class="card-body">
+            <h3>厨房里的四季</h3>
+            <p>慢节奏的下饭综艺，房间内置“菜谱便签”，看到喜欢的菜随手记下，周末照着做给一同看的人吃。</p>
+            <div class="card-meta"><span>更新：每周五</span><span>氛围：热闹</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="74">♥ 喜欢 <span class="n">74</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="classic" data-title="旧胶片放映夜 经典老片 一同看">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=640&q=70" alt="旧胶片放映夜经典专场，几位老友一同看老电影的画面" loading="lazy">
+            <span class="card-badge">经典 · 专场</span>
+          </div>
+          <div class="card-body">
+            <h3>旧胶片放映夜</h3>
+            <p>每周一次的黑白与老片专场，房间会同步展示年代背景小卡，让一同看的过程像读一本会动的旧相册。</p>
+            <div class="card-meta"><span>专场：周四 21:00</span><span>氛围：怀旧</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="152">♥ 喜欢 <span class="n">152</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="drama" data-title="换乘的城市 职场剧 一同看">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=640&q=70" alt="职场剧《换乘的城市》房间，异地好友一同看剧并语音聊天" loading="lazy">
+            <span class="card-badge">剧集 · 都市</span>
+          </div>
+          <div class="card-body">
+            <h3>换乘的城市</h3>
+            <p>讲通勤、讲选择，也讲那些没说出口的抱歉。房间默认开启“情绪弹幕”，让一同看的人在关键台词处留下自己的回声。</p>
+            <div class="card-meta"><span>更新：每周三</span><span>氛围：共鸣</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="88">♥ 喜欢 <span class="n">88</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie" data-title="雪山邮差 纪录片 一同看">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?auto=format&fit=crop&w=640&q=70" alt="纪录片《雪山邮差》房间，观众一同看雪山题材影像" loading="lazy">
+            <span class="card-badge">电影 · 纪录</span>
+          </div>
+          <div class="card-body">
+            <h3>雪山邮差</h3>
+            <p>记录一条被雪封了半年的邮路。房间支持在看片时插入短评卡片，一同看之后还能导出成一份观影笔记。</p>
+            <div class="card-meta"><span>片长：87 分钟</span><span>氛围：沉静</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="63">♥ 喜欢 <span class="n">63</span></button>
+              <button class="mini-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="alt" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>为“一同看”而生的四个核心能力</h2>
+        <p>看电影本来是很个人的事，但当它变成一同看，同步、记录和表达就变得同样重要。我们把这些细节做进了产品里。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="num">01</div>
+          <h3>帧级同步播放</h3>
+          <p>无论对方在卧室用平板，还是在高铁用手机，播放进度会在一个心跳周期内对齐。有人暂停、有人回看，房间会自动协调，不会出现“你已经看到结局”的尴尬。</p>
+        </div>
+        <div class="feature">
+          <div class="num">02</div>
+          <h3>轻声语音与情绪弹幕</h3>
+          <p>不想开麦时，可以用预设情绪的弹幕表达此刻感受；想开口时，轻语音通道会把环境噪声压下去，让一同看的人只听见你想说的话。</p>
+        </div>
+        <div class="feature">
+          <div class="num">03</div>
+          <h3>共享片单与观影日历</h3>
+          <p>把想一同看的片子丢进共享片单，系统会按片长和空闲时段排出观影日历，并在开场前十分钟提醒每一位成员，不用再反复问“今晚看什么”。</p>
+        </div>
+        <div class="feature">
+          <div class="num">04</div>
+          <h3>观影时光与观后留言</h3>
+          <p>每次一同看都会留下一条时光记录：片名、时长、成员、弹幕高光片段。放映结束后，房间会变成留言板，让当晚的情绪有地方安放。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO -->
+  <section id="howto">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>三步，把距离变成一堵透明的墙</h2>
+        <p>不需要复杂设置，也不用为设备兼容发愁。一同看的流程被压到最短，剩下的时间都留给片子本身。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>创建或加入房间</h3>
+          <p>选一部想一同看的片子，生成六位房间码，发给对方即可。房间支持公开、好友与私密三种状态，随你心情切换。</p>
+        </div>
+        <div class="step">
+          <h3>约好时间，倒数开场</h3>
+          <p>系统按各自时区折算时间，开场前十分钟提醒。倒数开始时，所有人的进度条会被拉到同一起点线上。</p>
+        </div>
+        <div class="step">
+          <h3>一边看一边聊</h3>
+          <p>看的过程中可以发弹幕、丢短评、给某一段落点赞。散场后，留言板与观影时光会自动保存当晚的痕迹。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="alt" id="stories">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Why it matters</span>
+          <h2>一同看，不只是同时按下播放键</h2>
+          <p>我们做过一次很朴素的小范围访谈：问大家为什么愿意在忙碌一晚之后，还打开一个房间等另一个人上线。答案几乎都落在同一个地方——不是为了看完一部片，而是为了让“我在”这件事被看见。</p>
+          <ul>
+            <li>对异地的人来说，一同看是每周固定的仪式，比通话更自然，比消息更慢，也更有重量。</li>
+            <li>对家人来说，一同看是把散落在不同城市的晚饭时间，重新收拢到同一块屏幕前。</li>
+            <li>对老友来说，一同看是那句“下次约”的兑现方式，不用等谁有空，也不必订票排队。</li>
+            <li>对独处的人来说，一同看是安静地待在一群人里，不必说话，也不会显得格格不入。</li>
+          </ul>
+          <p>正是这些细小的需求，让一同看的产品设计始终围绕“陪伴感”展开，而不是单纯追求片库数量。</p>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=70" alt="两位身处不同城市的观众通过一同看同步观看同一部电影" loading="lazy">
+          <figcaption>超过七成的房间，是在深夜十点之后被点亮的。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section id="voices">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Voices</span>
+        <h2>他们把周末留给了同一间房间</h2>
+        <p>观众的真实使用方式，往往比功能说明更有说服力。以下几位一同看的常客，把观影变成了一种固定的生活节奏。</p>
+      </div>
+      <div class="voice-grid">
+        <div class="voice">
+          <p>“我们隔着八百公里，三年里一起看了两百多部片。房间码已经背下来了，像家里的门牌号。”</p>
+          <span class="who">林舟 · 远程工作的设计师</span>
+        </div>
+        <div class="voice">
+          <p>“爸妈不会用复杂的软件，但他们学会了一起看的邀请链接。每周日晚上七点，是我们家新的饭桌。”</p>
+          <span class="who">苏澜 · 在另一个城市读书的女儿</span>
+        </div>
+        <div class="voice">
+          <p>“剧集更新当天房里的弹幕像过节。看完之后我们还会在留言板吵架，第二天继续和好。”</p>
+          <span class="who">陈屿 · 悬疑剧追更房房主</span>
+        </div>
+        <div class="voice">
+          <p>“一个人住的时候，一同看是让我觉得房间里还有人的方式，不用开摄像头，也不用说一句话。”</p>
+          <span class="who">何以安 · 夜班编剧</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于一同看，你可能想知道的</h2>
+        <p>点击问题即可展开答案。如果没有找到你想问的，欢迎通过页面底部的入口留下联系方式。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一同看支持多少人同时在一个房间？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>好友房间默认支持 6 人，家庭房间支持 3 人，公开专场最多可容纳 50 人同时观看。人数上限可以在房间设置里查看，超出时会自动生成预览席位，不影响播放同步。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">网络不好时会不同步吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>一同看采用进度协调机制，网络波动时会在本地缓存一小段缓冲，恢复后自动对齐。若成员手动拖动进度，房间会提示是否同步跟随，避免谁的画面突然跳走。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一边看一边发弹幕会不会打扰别人？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>可以按房间氛围选择：安静房仅显示弹幕角标，热闹房才展示滚动弹幕。每位成员也可以单独关闭弹幕或降低密度，观看体验互不干扰。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">共享片单会被别人改动吗？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>片单支持只读与协作两种模式。房主可锁定片单，只允许新增备注，不允许删除条目；被移除的片子会进入回收区保留七天，误删可以恢复。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">观影时光记录能看到多久以前的？<span class="plus" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>观影时光长期保留在你的账号中，支持按年份、片名和参与成员检索。你也可以把某一次一同看导出成一张带片名的观影卡片，分享给当晚的同伴。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>今晚就开一间房，一同看吧</h2>
+          <p>把最近想看却一直没看的那部片子找出来，发给那个总说“等有空一起看”的人。一同看的房间码，比你想象中更容易被接受。</p>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap;">
+          <button class="btn" id="openModal2">预约体验</button>
+          <button class="btn ghost" id="copyLink" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6);">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>一同看</h4>
+        <p style="font-size:.9rem;color:#a9d3cf;max-width:22em;">面向家庭与好友的多人同步观影平台，支持一起看剧、电影与综艺，让同一部片有同一个夜晚。</p>
+      </div>
+      <div>
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="#rooms">观影房间</a></li>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#howto">使用流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>一同看场景</h4>
+        <ul>
+          <li>异地情侣同步看剧</li>
+          <li>家庭周末放映</li>
+          <li>好友综艺陪看</li>
+          <li>经典老片专场</li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>合作邮箱：hello@yitongkan.example</li>
+          <li>服务时间：每日 09:00–23:00</li>
+          <li><a href="#join">预约体验入口</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 一同看 · 多人同步观影平台</span>
+      <span>一起看，才看得完整。</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">预约一同看体验</h3>
+    <p style="font-size:.92rem;color:#44585a;">留下你的称呼与联系方式，我们会把一间体验房间的邀请码发给你，你可以先邀请一位朋友一同看。</p>
+    <form class="subscribe-form" id="joinForm">
+      <input type="text" name="name" placeholder="你的称呼" required>
+      <input type="email" name="email" placeholder="邮箱地址" required>
+      <textarea name="note" rows="3" placeholder="想一同看什么类型的片子？（选填）"></textarea>
+      <button type="submit" class="btn accent">提交预约</button>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"一同看",
+  "url":"https://www.yitongkan.example/",
+  "description":"一同看是面向家庭与好友的多人同步观影平台，支持一起看剧、电影与综艺，记录片单、收藏与观影时光。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"一同看",
+    "url":"https://www.yitongkan.example/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.yitongkan.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  /* 标签筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#roomGrid .card'));
+  var searchInput = document.getElementById('roomSearch');
+  var searchMsg = document.getElementById('searchMsg');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (activeFilter === 'all') || (card.getAttribute('data-cat') === activeFilter);
+      var text = (card.getAttribute('data-title') || '') + ' ' + card.textContent;
+      var kwOk = kw === '' || text.toLowerCase().indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(kw !== '' || activeFilter !== 'all'){
+      searchMsg.textContent = visible > 0
+        ? '已为你筛选出 ' + visible + ' 个符合条件的观影房间。'
+        : '暂时没有匹配的房间，试试更换关键词或切换题材。';
+    }else{
+      searchMsg.textContent = '';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var n = btn.querySelector('.n');
+      var liked = btn.classList.toggle('liked');
+      var current = liked ? base + 1 : base;
+      n.textContent = current;
+      showToast(liked ? '已为这间房间点赞，一同看更热闹了' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入我的观影片单' : '已从片单移除');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，快发给想一同看的人吧');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{
+        document.execCommand('copy');
+        showToast('链接已复制，快发给想一同看的人吧');
+      }catch(err){
+        showToast('复制失败，请手动复制地址栏链接');
+      }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 预约弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var joinForm = document.getElementById('joinForm');
+  function openModal(){
+    modalMask.classList.add('open');
+    var first = joinForm.querySelector('input');
+    if(first) first.focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('open');
+  }
+  document.getElementById('openModal').addEventListener('click', openModal);
+  document.getElementById('openModal2').addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal();
+    joinForm.reset();
+    showToast('预约已提交，邀请码将发送到你的邮箱');
+  });
+})();
+</script>
+</body>
+</html>
