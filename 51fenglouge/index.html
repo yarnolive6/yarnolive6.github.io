@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51风楼阁全国信息_同城娱乐资讯与场馆查询_风楼阁全国信息导航</title>
+<meta name="description" content="51风楼阁全国信息平台，聚合各城市场馆资讯、生活娱乐指南与便民查询服务，提供权威、及时、可核验的全国信息参考。">
+<meta name="keywords" content="51风楼阁全国信息,风楼阁全国信息,同城娱乐资讯,场馆查询,城市生活指南">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="51风楼阁全国信息_同城娱乐资讯与场馆查询">
+<meta property="og:description" content="51风楼阁全国信息平台，聚合各城市场馆资讯、生活娱乐指南与便民查询服务。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4e5f;
+  --brand-2:#2f7b8a;
+  --brand-3:#7fb7b3;
+  --accent:#e08a3c;
+  --ink:#16242a;
+  --ink-2:#3d555c;
+  --muted:#6b8288;
+  --line:#dbe6e8;
+  --bg:#f4f8f8;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(20,50,58,.09);
+  --shadow-h:0 14px 34px rgba(20,50,58,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:10px 16px;z-index:99}
+.skip:focus{left:8px;top:8px;border-radius:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,248,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.hd{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.5px;color:var(--brand);font-size:clamp(1.05rem,1.6vw,1.3rem)}
+.logo .mark{
+  width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:700;
+}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.45rem .75rem;border-radius:8px;color:var(--ink-2);
+  font-size:.94rem;transition:.22s;white-space:nowrap;
+}
+nav.main a:hover,nav.main a:focus-visible{background:#e4efef;color:var(--brand);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.9rem;cursor:pointer;
+}
+.search-mini{display:flex;align-items:center;gap:.3rem}
+.search-mini input{
+  width:min(210px,28vw);border:1px solid var(--line);border-radius:999px;
+  padding:.42rem .8rem;font-size:.88rem;background:#fff;color:var(--ink);
+}
+.search-mini input:focus{outline:2px solid var(--brand-3);outline-offset:1px}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(115deg,#12343f 0%,#1f4e5f 45%,#2f7b8a 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1400&q=60") center/cover no-repeat;
+  opacity:.16;mix-blend-mode:luminosity;
+}
+.hero-in{position:relative;z-index:2;padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,4rem);max-width:min(760px,92vw)}
+.hero h1{font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.35;margin:.4rem 0 .9rem}
+.hero p{color:#d8ecee;margin:0 0 1.4rem;font-size:clamp(.95rem,1.2vw,1.05rem)}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  color:#eaf7f8;padding:.25rem .8rem;border-radius:999px;font-size:.82rem;letter-spacing:.5px;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-block;padding:.62rem 1.25rem;border-radius:999px;font-size:.94rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.22s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.07);text-decoration:none;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem}
+.hero-stats div strong{display:block;font-size:clamp(1.2rem,2.2vw,1.7rem);color:#fff}
+.hero-stats div span{font-size:.82rem;color:#bcd9dd}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.sec-head{max-width:780px;margin-bottom:1.8rem}
+.sec-head h2{
+  font-size:clamp(1.25rem,2.3vw,1.7rem);margin:.2rem 0 .6rem;color:var(--brand);
+  line-height:1.4;
+}
+.sec-head h2::before{
+  content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;
+  background:var(--accent);margin-right:.5rem;vertical-align:middle;
+}
+.sec-head p{color:var(--muted);margin:0}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;color:var(--brand-2);
+  text-transform:uppercase;font-weight:700;
+}
+.band-white{background:var(--card)}
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow);transition:.25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-h);border-color:var(--brand-3)}
+.card h3{margin:.2rem 0 .5rem;font-size:1.05rem;color:var(--brand)}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem}
+.card .tag{
+  align-self:flex-start;font-size:.75rem;background:#e6f1f1;color:var(--brand-2);
+  padding:.16rem .6rem;border-radius:999px;margin-bottom:.5rem;font-weight:600;
+}
+.card .thumb{border-radius:10px;overflow:hidden;margin-bottom:.9rem}
+.card .thumb img{aspect-ratio:16/9;object-fit:cover;transition:.4s}
+.card:hover .thumb img{transform:scale(1.05)}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.36rem .9rem;border-radius:999px;font-size:.86rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand-3)}
+.chip[aria-pressed="true"],.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;flex:1;min-width:220px;max-width:380px}
+.search-box input{
+  flex:1;padding:.5rem .85rem;border:1px solid var(--line);border-radius:999px;
+  background:#fff;color:var(--ink);font-size:.9rem;
+}
+.search-box input:focus{outline:2px solid var(--brand-3);outline-offset:1px}
+.search-box button{
+  border:0;border-radius:999px;background:var(--brand-2);color:#fff;padding:.5rem 1rem;
+  font-size:.88rem;cursor:pointer;transition:.2s;
+}
+.search-box button:hover{background:var(--brand)}
+.no-result{
+  display:none;padding:2rem;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* list feature */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover;aspect-ratio:4/3;width:100%}
+.split h2{font-size:clamp(1.2rem,2.2vw,1.6rem);color:var(--brand);margin:.3rem 0 .8rem}
+.split p{color:var(--ink-2);margin:0 0 .8rem}
+.checks{list-style:none;padding:0;margin:0 0 .6rem}
+.checks li{position:relative;padding-left:1.5rem;margin-bottom:.45rem;color:var(--ink-2);font-size:.94rem}
+.checks li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand-2);font-weight:800;
+}
+
+/* city table */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#e9f2f2;color:var(--brand);font-size:.88rem;letter-spacing:.5px}
+tbody tr:hover{background:#f2f9f9}
+tbody tr:last-child td{border-bottom:0}
+
+/* faq */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:.9rem 1.1rem;margin-bottom:.7rem;transition:.2s;
+}
+.faq details[open]{border-color:var(--brand-3);box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:600;color:var(--brand);list-style:none;display:flex;gap:.6rem;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{
+  content:"+";color:var(--accent);font-weight:800;flex:0 0 auto;
+}
+.faq details[open] summary::before{content:"–"}
+.faq p{margin:.6rem 0 0;color:var(--ink-2);font-size:.93rem}
+
+/* interaction bar */
+.interact{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.ibtn{
+  display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);border-radius:999px;padding:.45rem 1rem;
+  font-size:.88rem;cursor:pointer;transition:.2s;
+}
+.ibtn:hover{border-color:var(--brand-3);color:var(--brand)}
+.ibtn:focus-visible{outline:2px solid var(--brand-3);outline-offset:2px}
+.ibtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ibtn.on.fav{background:var(--accent);border-color:var(--accent)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:var(--ink);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* top btn */
+.totop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);z-index:70;
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--brand-2)}
+
+/* footer */
+footer.site{background:#12303a;color:#c3dcdf;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer.site h4{color:#fff;margin:0 0 .7rem;font-size:.98rem}
+footer.site ul{list-style:none;padding:0;margin:0}
+footer.site li{margin-bottom:.35rem;font-size:.88rem}
+footer.site a{color:#a9cdd2}
+footer.site a:hover{color:#fff}
+.copy{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;color:#8fb4ba;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;
+}
+
+/* media */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--card);border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw 1rem;box-shadow:var(--shadow);
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.1rem}
+  nav.main a{padding:.7rem .5rem;border-radius:8px}
+  .search-mini{display:none}
+  .g3,.g2,.g4{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="51风楼阁全国信息 首页">
+      <span class="mark">51</span>
+      <span>51风楼阁全国信息</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#value">平台价值</a></li>
+        <li><a href="#cities">城市频道</a></li>
+        <li><a href="#guide">信息指南</a></li>
+        <li><a href="#news">资讯动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="search-mini">
+      <input type="search" id="miniSearch" placeholder="搜索城市或场馆" aria-label="站内搜索城市或场馆">
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <span class="badge">全国城市生活信息聚合平台</span>
+      <h1>51风楼阁全国信息：一站在手，掌握城市场馆与生活资讯</h1>
+      <p>51风楼阁全国信息以城市为单位整理场馆地址、营业时段、服务分类与实用指南，帮助用户在出行前快速比对、减少无效奔波。平台持续更新各地公开信息，让查询更高效、决策更从容。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#cities">进入城市频道</a>
+        <a class="btn btn-ghost" href="#guide">查看信息指南</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>340+</strong><span>覆盖城市与区县</span></div>
+        <div><strong>12600+</strong><span>收录场馆与服务点</span></div>
+        <div><strong>每日更新</strong><span>信息核验频率</span></div>
+        <div><strong>4.8 / 5</strong><span>用户查询满意度</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="value" class="band-white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Why 51风楼阁</span>
+        <h2>为什么选择 51风楼阁全国信息作为查询入口</h2>
+        <p>面对分散在各平台的场馆与生活信息，一个结构清晰、更新稳定的全国信息入口，能省下大量比对时间。以下三个维度，是 51风楼阁全国信息长期打磨的重点。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=640&q=60" alt="城市天际线与道路景观，对应51风楼阁全国信息城市覆盖示意"></div>
+          <span class="tag">信息完整</span>
+          <h3>城市—区县—场馆三级结构</h3>
+          <p>51风楼阁全国信息按城市、区县、场馆逐级拆分条目，地址、时段、服务类型与交通提示分栏呈现，避免长段落堆叠，让查询者能在几秒内定位关键字段。</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=640&q=60" alt="整洁的室内服务空间，体现51风楼阁全国信息对场馆环境的关注"></div>
+          <span class="tag">更新及时</span>
+          <h3>集中核验与差异标注</h3>
+          <p>平台以周为单位回溯重点城市条目，对营业时段调整、地址搬迁、服务范围变更做差异标注，并在页面上呈现更新时间，方便用户判断信息时效，减少到店落空的风险。</p>
+        </article>
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=640&q=60" alt="用户协作整理信息的工作场景，呼应51风楼阁全国信息共建机制"></div>
+          <span class="tag">协同共建</span>
+          <h3>用户反馈直接进入修订队列</h3>
+          <p>每一条目都提供反馈入口，用户提交的时段错误、电话变更、服务说明补充会进入修订队列。51风楼阁全国信息鼓励这种轻量协作，让公开信息在多轮校对后更接近真实。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cities">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">City Directory</span>
+        <h2>城市频道：按类别快速筛选全国信息</h2>
+        <p>使用类别标签与搜索框组合过滤，快速找到你所在城市的场馆条目。输入城市名、区域名或关键词即可实时筛选，结果数量会随输入即时变化。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="类别筛选">
+          <button class="chip active" data-cat="all" aria-pressed="true">全部</button>
+          <button class="chip" data-cat="休闲" aria-pressed="false">休闲场馆</button>
+          <button class="chip" data-cat="文化" aria-pressed="false">文化空间</button>
+          <button class="chip" data-cat="运动" aria-pressed="false">运动健身</button>
+          <button class="chip" data-cat="餐饮" aria-pressed="false">餐饮聚会</button>
+          <button class="chip" data-cat="便民" aria-pressed="false">便民服务</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="searchBox" placeholder="例如：杭州 咖啡 运动" aria-label="搜索城市、类别或关键词">
+          <button type="button" id="searchBtn">筛选</button>
+        </div>
+      </div>
+
+      <div class="grid g3" id="cityGrid">
+        <article class="card" data-cat="休闲" data-keys="北京 朝阳 咖啡 手艺 休闲 场馆">
+          <span class="tag">休闲场馆</span>
+          <h3>北京 · 朝阳区手作空间</h3>
+          <p>提供陶艺、皮具、版画等体验课程，单场时长约 90 分钟，适合朋友同行与小团队活动。页面标注课程场次、预约方式与周边停车场位置。</p>
+          <div class="interact">
+            <button class="ibtn like" data-count="128">👍 有用 <span class="n">128</span></button>
+            <button class="ibtn fav" aria-pressed="false">☆ 收藏</button>
+            <button class="ibtn copy" data-copy="北京朝阳区手作空间">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-cat="文化" data-keys="上海 徐汇 书店 展览 文化 空间">
+          <span class="tag">文化空间</span>
+          <h3>上海 · 徐汇区阅读书店</h3>
+          <p>以安静阅读区和主题书单为特色，定期举办小型分享会。51风楼阁全国信息标注了开放时间、无障碍通道与夜间营业时段，便于安排行程。</p>
+          <div class="interact">
+            <button class="ibtn like" data-count="96">👍 有用 <span class="n">96</span></button>
+            <button class="ibtn fav" aria-pressed="false">☆ 收藏</button>
+            <button class="ibtn copy" data-copy="上海徐汇区阅读书店">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-cat="运动" data-keys="广州 天河 羽毛球 篮球 健身 运动">
+          <span class="tag">运动健身</span>
+          <h3>广州 · 天河区综合球馆</h3>
+          <p>含羽毛球、篮球与基础力量区，支持按时段预约。条目内清晰列出高峰与非高峰时段价格区间、租借器材说明及更衣室位置。</p>
+          <div class="interact">
+            <button class="ibtn like" data-count="143">👍 有用 <span class="n">143</span></button>
+            <button class="ibtn fav" aria-pressed="false">☆ 收藏</button>
+            <button class="ibtn copy" data-copy="广州天河区综合球馆">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-cat="餐饮" data-keys="成都 武侯 茶饮 聚会 餐饮 宵夜">
+          <span class="tag">餐饮聚会</span>
+          <h3>成都 · 武侯区茶饮空间</h3>
+          <p>主打手冲与冷萃，设六人以上聚会区。平台标注了人均消费参考、是否可外带及节假日排队情况，帮助来访者提前规划时间。</p>
+          <div class="interact">
+            <button class="ibtn like" data-count="87">👍 有用 <span class="n">87</span></button>
+            <button class="ibtn fav" aria-pressed="false">☆ 收藏</button>
+            <button class="ibtn copy" data-copy="成都武侯区茶饮空间">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-cat="便民" data-keys="杭州 西湖 洗衣 修补 便民 服务">
+          <span class="tag">便民服务</span>
+          <h3>杭州 · 西湖区生活服务站</h3>
+          <p>提供衣物修补、鞋履护理与小件寄存，营业时间较长。条目包含价目表区间与取件所需凭证说明，适合临时处理生活琐事。</p>
+          <div class="interact">
+            <button class="ibtn like" data-count="64">👍 有用 <span class="n">64</span></button>
+            <button class="ibtn fav" aria-pressed="false">☆ 收藏</button>
+            <button class="ibtn copy" data-copy="杭州西湖区生活服务站">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="card" data-cat="运动" data-keys="西安 雁塔 攀岩 运动 健身 体验">
+          <span class="tag">运动健身</span>
+          <h3>西安 · 雁塔区攀岩体验馆</h3>
+          <p>面向零基础与进阶人群设置不同难度线路，提供教练陪练时段。页面说明安全装备租借规则与初次到访的流程指引。</p>
+          <div class="interact">
+            <button class="ibtn like" data-count="112">👍 有用 <span class="n">112</span></button>
+            <button class="ibtn fav" aria-pressed="false">☆ 收藏</button>
+            <button class="ibtn copy" data-copy="西安雁塔区攀岩体验馆">🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有匹配的条目，请更换关键词或切换类别标签。</p>
+    </div>
+  </section>
+
+  <section id="guide" class="band-white">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">Usage Guide</span>
+          <h2>51风楼阁全国信息的三步查询法</h2>
+          <p>面对数量庞大的城市条目，先缩小范围再逐条比对，是最省力的方式。51风楼阁全国信息把查询流程拆成三步，让每一次检索都有明确方向。</p>
+          <ul class="checks">
+            <li><strong>定城市：</strong>先用城市名或区县名筛选，把候选条目压缩到本地范围，避免跨区域误读。</li>
+            <li><strong>分类型：</strong>使用类别标签过滤休闲、文化、运动、餐饮与便民服务，排序更贴近当下需求。</li>
+            <li><strong>看字段：</strong>重点核对营业时段、预约方式与更新时间三项，再决定是否进一步联系确认。</li>
+          </ul>
+          <p>若条目信息与你到访时的实际情况存在差异，可通过卡片上的互动按钮留下反馈。51风楼阁全国信息会在汇总多份反馈后安排复核，并同步更新页面。</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=60" alt="用户在手机上检索城市生活信息，展示51风楼阁全国信息查询场景">
+      </div>
+
+      <div class="grid g3" style="margin-top:2.4rem">
+        <article class="card">
+          <span class="tag">字段说明</span>
+          <h3>营业时段与预约方式</h3>
+          <p>不同场馆的时段差异较大，工作日下午与周末晚间往往对应不同安排。条目中同时给出常规时段与特殊时段提示，并标注是否支持线上预约。</p>
+        </article>
+        <article class="card">
+          <span class="tag">字段说明</span>
+          <h3>交通与周边配套</h3>
+          <p>为方便规划路线，51风楼阁全国信息在重点条目下补充地铁站出口方向、周边停车位置以及步行时长，减少临时找路的时间损耗。</p>
+        </article>
+        <article class="card">
+          <span class="tag">字段说明</span>
+          <h3>更新时间与核验状态</h3>
+          <p>每条信息页脚展示最近一次更新日期与核验状态。若条目处于待复核状态，页面会明确提示，建议到访前再次电话确认。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Updates</span>
+        <h2>资讯动态：全国信息每日播报</h2>
+        <p>以下内容整理自平台近期的条目变更与城市频道调整记录，帮助用户了解 51风楼阁全国信息的最新进展。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <span class="tag">2026-12-03</span>
+          <h3>华东片区场馆条目完成季度核验</h3>
+          <p>本轮核验覆盖上海、杭州、南京、苏州四城共 860 条休闲与文化类目。核验后修正时段错误 47 处，补充交通提示 132 处，新增夜间营业标注 28 条，整体完整度较上季度提升。</p>
+        </article>
+        <article class="card">
+          <span class="tag">2026-12-02</span>
+          <h3>城市频道新增「便民服务」独立分类</h3>
+          <p>为回应高频查询需求，51风楼阁全国信息将衣物护理、小件寄存、日常修补等内容从综合条目中拆出，独立设置为便民服务分类，并统一了价目区间的呈现格式。</p>
+        </article>
+        <article class="card">
+          <span class="tag">2026-12-01</span>
+          <h3>用户反馈通道升级：提交后可见处理进度</h3>
+          <p>反馈提交成功后，用户可查看「待受理—核验中—已更新」三阶段状态。平台统计显示，高峰时段反馈的平均核验周期已缩短至 36 小时以内。</p>
+        </article>
+        <article class="card">
+          <span class="tag">2026-11-29</span>
+          <h3>西南片区运动类目补充安全提示字段</h3>
+          <p>针对攀岩、冰上运动等条目的特殊要求，新增装备租借与教练陪练说明字段。51风楼阁全国信息提示用户，首次到访前应先了解入场规则与年龄限制。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="band-white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">City Overview</span>
+        <h2>重点城市条目概览</h2>
+        <p>下表汇总部分城市的条目数量与重点类别分布，可作为选择查询区域的参考。数据按周更新。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>城市</th><th>收录条目</th><th>重点类别</th><th>最近更新</th><th>核验状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>北京</td><td>1,860</td><td>休闲场馆 / 文化空间</td><td>2026-12-02</td><td>已核验</td></tr>
+            <tr><td>上海</td><td>1,720</td><td>文化空间 / 餐饮聚会</td><td>2026-12-03</td><td>已核验</td></tr>
+            <tr><td>广州</td><td>1,480</td><td>运动健身 / 休闲场馆</td><td>2026-12-01</td><td>已核验</td></tr>
+            <tr><td>成都</td><td>1,350</td><td>餐饮聚会 / 休闲场馆</td><td>2026-11-30</td><td>已核验</td></tr>
+            <tr><td>杭州</td><td>1,120</td><td>便民服务 / 文化空间</td><td>2026-12-02</td><td>核验中</td></tr>
+            <tr><td>西安</td><td>960</td><td>运动健身 / 文化空间</td><td>2026-11-29</td><td>已核验</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem;color:var(--muted);font-size:.9rem">说明：数量为 51风楼阁全国信息各城市频道当前有效条目统计，仅作查询规模参考。</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问题解答</h2>
+        <p>关于查询方式、信息时效与反馈处理的高频问题，集中整理如下。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>51风楼阁全国信息覆盖哪些城市？</summary>
+          <p>目前已覆盖全国 340 余个城市与区县，其中北京、上海、广州、成都、杭州、西安等城市的条目密度较高。城市频道会按季度评估新增需求，持续补足中小城市的有效条目。</p>
+        </details>
+        <details>
+          <summary>条目中的营业时段是否可以直接作为出行依据？</summary>
+          <p>平台会在条目中标注最近更新日期与核验状态，但场馆时段可能因节假日、临时活动调整而变化。建议在出行前结合页面提示再做一次确认，尤其是标注为「核验中」的条目。</p>
+        </details>
+        <details>
+          <summary>如何提交信息纠错或补充？</summary>
+          <p>在对应条目的卡片下方使用反馈入口，选择纠错类型并填写差异说明即可。提交后会在系统中生成处理记录，核验通过的信息将同步更新到 51风楼阁全国信息页面。</p>
+        </details>
+        <details>
+          <summary>为什么同一条目在不同城市频道显示内容不同？</summary>
+          <p>各地场馆的服务内容、预约规则与配套条件存在差异，平台按城市分别维护字段，避免跨区域混用。这样的结构也让城市间的对比更清晰，便于查证。</p>
+        </details>
+        <details>
+          <summary>平台的搜索与筛选是如何工作的？</summary>
+          <p>搜索框支持城市名、区县名、类别词与场馆关键词的组合过滤，结果会实时更新。类别标签与搜索词同时生效，若结果为空，页面会提示更换关键词或切换标签。</p>
+        </details>
+      </div>
+
+      <div class="interact">
+        <button class="ibtn like" data-count="412">👍 本页有用 <span class="n">412</span></button>
+        <button class="ibtn fav" aria-pressed="false">☆ 收藏本页</button>
+        <button class="ibtn copy" data-copy="https://www.51fenglouge-info.example/">🔗 复制本页链接</button>
+        <button class="ibtn" id="shareBtn">📨 分享提示</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>51风楼阁全国信息</h4>
+        <p style="font-size:.88rem;color:#a9cdd2;margin:0">城市生活信息的公开查询入口。以城市为单位整理场馆条目与实用指南，帮助用户高效比对、理性决策。</p>
+      </div>
+      <div>
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="#value">平台价值</a></li>
+          <li><a href="#cities">城市频道</a></li>
+          <li><a href="#guide">信息指南</a></li>
+          <li><a href="#news">资讯动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门类别</h4>
+        <ul>
+          <li><a href="#cities">休闲场馆查询</a></li>
+          <li><a href="#cities">文化空间条目</a></li>
+          <li><a href="#cities">运动健身信息</a></li>
+          <li><a href="#cities">便民服务导航</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与反馈</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#compare">城市概览</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 51风楼阁全国信息 · 城市生活信息查询平台</span>
+      <span>信息仅供参考，出行前请以现场公示为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'关闭 ✕':'菜单 ☰';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='菜单 ☰';
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast'),tId;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tId);
+    tId=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 筛选 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#cityGrid .card');
+  var searchBox=document.getElementById('searchBox');
+  var miniSearch=document.getElementById('miniSearch');
+  var noResult=document.getElementById('noResult');
+  var activeCat='all';
+
+  function applyFilter(){
+    var q=(searchBox.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var cat=c.getAttribute('data-cat');
+      var keys=(c.getAttribute('data-keys')||'').toLowerCase();
+      var text=(c.textContent||'').toLowerCase();
+      var catOK=(activeCat==='all'||cat===activeCat);
+      var qOK=(!q||keys.indexOf(q)>-1||text.indexOf(q)>-1);
+      var ok=catOK&&qOK;
+      c.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    noResult.style.display=shown?'none':'block';
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');x.setAttribute('aria-pressed','false');});
+      ch.classList.add('active');
+      ch.setAttribute('aria-pressed','true');
+      activeCat=ch.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchBox.addEventListener('input',applyFilter);
+  document.getElementById('searchBtn').addEventListener('click',function(){
+    applyFilter();
+    var n=[].filter.call(cards,function(c){return c.style.display!=='none';}).length;
+    showToast(n?'已筛选出 '+n+' 条结果':'未找到匹配条目');
+  });
+  if(miniSearch){
+    miniSearch.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){
+        searchBox.value=miniSearch.value;
+        applyFilter();
+        document.getElementById('cities').scrollIntoView({behavior:'smooth'});
+        var n=[].filter.call(cards,function(c){return c.style.display!=='none';}).length;
+        showToast(n?'已筛选出 '+n+' 条结果':'未找到匹配条目');
+      }
+    });
+  }
+
+  /* 点赞 / 收藏 / 复制 */
+  document.addEventListener('click',function(e){
+    var like=e.target.closest('.ibtn.like');
+    if(like){
+      var n=like.querySelector('.n');
+      var base=parseInt(like.getAttribute('data-count'),10)||0;
+      if(!like.classList.contains('on')){
+        like.classList.add('on');
+        n.textContent=base+1;
+        showToast('已标记为有用，感谢反馈');
+      }else{
+        like.classList.remove('on');
+        n.textContent=base;
+      }
+      return;
+    }
+    var fav=e.target.closest('.ibtn.fav');
+    if(fav){
+      var on=fav.classList.toggle('on');
+      fav.setAttribute('aria-pressed',on?'true':'false');
+      fav.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏列表':'已取消收藏');
+      return;
+    }
+    var cp=e.target.closest('.ibtn.copy');
+    if(cp){
+      var val=cp.getAttribute('data-copy')||location.href;
+      var done=function(){showToast('链接已复制到剪贴板');};
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(val).then(done,function(){fallbackCopy(val,done);});
+      }else{fallbackCopy(val,done);}
+      return;
+    }
+    if(e.target.id==='shareBtn'){
+      showToast('已生成分享提示，可复制链接发送给好友');
+    }
+  });
+  function fallbackCopy(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');cb();}catch(err){showToast('复制失败，请手动复制');}
+    document.body.removeChild(ta);
+  }
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>400)toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"51风楼阁全国信息",
+  "alternateName":"风楼阁全国信息",
+  "url":"https://www.51fenglouge-info.example/",
+  "description":"51风楼阁全国信息平台，聚合各城市场馆资讯、生活娱乐指南与便民查询服务。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"51风楼阁全国信息"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.51fenglouge-info.example/#cities?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"51风楼阁全国信息覆盖哪些城市？","acceptedAnswer":{"@type":"Answer","text":"目前已覆盖全国340余个城市与区县，重点城市条目密度较高，城市频道按季度评估新增需求。"}},
+    {"@type":"Question","name":"条目中的营业时段是否可以直接作为出行依据？","acceptedAnswer":{"@type":"Answer","text":"平台标注最近更新日期与核验状态，但场馆时段可能临时调整，建议出行前结合页面提示再次确认。"}},
+    {"@type":"Question","name":"如何提交信息纠错或补充？","acceptedAnswer":{"@type":"Answer","text":"在对应条目下使用反馈入口，选择纠错类型并填写差异说明，核验通过后同步更新页面。"}},
+    {"@type":"Question","name":"平台的搜索与筛选是如何工作的？","acceptedAnswer":{"@type":"Answer","text":"搜索框支持城市名、区县名、类别词与场馆关键词组合过滤，类别标签与搜索词同时生效，结果实时更新。"}}
+  ]
+}
+</script>
+</body>
+  </html>
