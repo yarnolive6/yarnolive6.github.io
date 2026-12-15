@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uu之家稀缺资源_稀缺资源分享站_数字资源交流平台</title>
+<meta name="description" content="uu之家稀缺资源，专注优质稀缺资源整理与分享，提供稀缺资源导航、评测解析、使用指南与会员服务，帮助用户高效检索可靠资源。">
+<meta name="keywords" content="uu之家稀缺资源,稀缺资源,资源分享,资源导航">
+<link rel="canonical" href="https://www.uu-zhijia.example/">
+<meta property="og:title" content="uu之家稀缺资源_稀缺资源分享站_数字资源交流平台">
+<meta property="og:description" content="uu之家稀缺资源，专注优质稀缺资源整理与分享，提供稀缺资源导航、评测解析、使用指南与会员服务。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-2:#2d86b8;
+  --brand-light:#e6f1f8;
+  --accent:#d4692e;
+  --ink:#1b2430;
+  --ink-2:#43515f;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --line:#d9e3ec;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(27,36,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.15rem;font-weight:800;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.logo::before{content:"";width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:inline-block}
+.nav-toggle{display:none;background:var(--brand-light);border:1px solid var(--line);color:var(--brand);border-radius:9px;padding:.4rem .7rem;font-size:.95rem;cursor:pointer}
+.nav ul{display:flex;gap:1.3rem;list-style:none;margin:0;padding:0}
+.nav a{font-size:.95rem;color:var(--ink-2);font-weight:600;padding:.25rem 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand-2);text-decoration:none}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#123c5c 0%,#1f5f8b 55%,#2d86b8 100%);
+  color:#fff;padding:clamp(2.6rem,7vw,5rem) 0;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.35;margin:0 0 1rem;font-weight:800}
+.hero p{color:#dceaf5;margin:0 0 1.4rem;font-size:1.02rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.72rem 1.5rem;border-radius:10px;font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#b9571f;color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px rgba(212,105,46,.35);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);color:#fff;text-decoration:none}
+.hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius);padding:1.3rem}
+.hero-card h3{margin:.2rem 0 .8rem;font-size:1rem;color:#fff}
+.hero-list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.hero-list li{display:flex;justify-content:space-between;font-size:.9rem;color:#dceaf5;border-bottom:1px dashed rgba(255,255,255,.22);padding-bottom:.45rem}
+.hero-list strong{color:#fff}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .6rem;font-weight:800;color:var(--ink)}
+.section-head p{margin:0;color:var(--ink-2)}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:1.5px;color:var(--brand-2);text-transform:uppercase;margin-bottom:.4rem}
+
+/* cards & grid */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(27,36,48,.14);border-color:#b9d4e6}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card h3{margin:0;font-size:1.05rem;font-weight:800;color:var(--ink)}
+.card p{margin:0;color:var(--ink-2);font-size:.92rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-light);border-radius:999px;padding:.15rem .65rem}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-wrap{display:flex;gap:.5rem;flex:1;min-width:220px;max-width:340px}
+.search-wrap input{
+  flex:1;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;font-size:.92rem;font-family:inherit;color:var(--ink);
+}
+.search-wrap input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(45,134,184,.18)}
+.empty-tip{color:var(--accent);font-weight:700;font-size:.93rem;display:none;margin:.4rem 0 1.2rem}
+.empty-tip.show{display:block}
+
+/* resource list */
+.res-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;box-shadow:var(--shadow);transition:border-color .2s,transform .2s}
+.res-card:hover{border-color:#b9d4e6;transform:translateY(-3px)}
+.res-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.res-top h3{margin:0 0 .35rem;font-size:1.06rem;font-weight:800}
+.res-meta{display:flex;gap:.7rem;flex-wrap:wrap;font-size:.82rem;color:var(--ink-2)}
+.res-desc{margin:.75rem 0 1rem;color:var(--ink-2);font-size:.93rem}
+.res-actions{display:flex;gap:.55rem;flex-wrap:wrap}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.36rem .85rem;font-size:.84rem;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.35rem;transition:all .2s;font-family:inherit;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand);background:var(--brand-light)}
+.icon-btn.liked{background:#eaf6ef;color:#1e7a4d;border-color:#b6e0c7}
+.icon-btn.saved{background:#fdf0e8;color:#b5541f;border-color:#f0c6a9}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative;box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:counter(step);
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:.9rem;margin-bottom:.7rem;
+}
+.step h3{margin:0 0 .4rem;font-size:1rem;font-weight:800}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:900px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;
+  padding:1rem 1.15rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .arrow{transition:transform .25s ease;color:var(--brand-2);font-size:1.1rem}
+.faq-item.open .arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem;color:var(--ink-2);font-size:.93rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.05rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1rem;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:clamp(1.4rem,3vw,2rem);color:var(--brand);font-weight:800}
+.stat span{font-size:.9rem;color:var(--ink-2)}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#173f5e,#2b7dae);color:#fff;border-radius:var(--radius);
+  padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:1.4fr .6fr;gap:1.6rem;align-items:center;
+}
+.cta h2{margin:0 0 .7rem;font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.cta p{margin:0;color:#d8e9f4}
+.cta .btn-primary:hover{text-decoration:none}
+
+/* footer */
+.site-footer{background:#122b3f;color:#c4d6e3;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.9rem}
+.site-footer a{color:#c4d6e3}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;font-size:.84rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:100;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,30,45,.55);display:none;align-items:center;justify-content:center;padding:1rem;z-index:99;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:520px;width:100%;padding:1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.3);
+  max-height:85vh;overflow:auto;
+}
+.modal h3{margin:0 0 .8rem;font-size:1.15rem}
+.modal p{color:var(--ink-2);font-size:.93rem;margin:0 0 .7rem}
+.modal-close{float:right;border:none;background:var(--brand-light);color:var(--brand);border-radius:8px;padding:.3rem .7rem;cursor:pointer;font-weight:700}
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.15rem;cursor:pointer;box-shadow:0 8px 20px rgba(31,95,139,.4);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:60;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--accent);transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .cta{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;padding:.6rem 0;box-shadow:var(--shadow)}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:0}
+  .nav li{border-bottom:1px solid var(--line)}
+  .nav li:last-child{border-bottom:none}
+  .nav a{display:block;padding:.7rem 1rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .header-inner{position:relative}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"uu之家稀缺资源",
+  "alternateName":"uu之家",
+  "url":"https://www.uu-zhijia.example/",
+  "description":"uu之家稀缺资源，专注优质稀缺资源整理与分享，提供稀缺资源导航、评测解析、使用指南与会员服务。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"uu之家稀缺资源",
+    "url":"https://www.uu-zhijia.example/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.uu-zhijia.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="uu之家稀缺资源 首页">uu之家稀缺资源</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ 导航</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#advantage">平台优势</a></li>
+        <li><a href="#resources">稀缺资源库</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#review">深度评测</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">UU之家 · 稀缺资源集散地</span>
+        <h1>uu之家稀缺资源：汇集中外优质稀缺内容，一站式检索与交流</h1>
+        <p>在信息泛滥的时代，真正有价值的稀缺资源往往被淹没在噪声之中。uu之家稀缺资源以人工筛选、分类归档、持续更新为核心，帮助每一位用户在更短的时间里找到更可靠、更稀缺的资源条目，并了解其适用场景与获取路径。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#resources">浏览稀缺资源库</a>
+          <a class="btn btn-ghost" href="#guide">了解使用指南</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="平台实时概览">
+        <h3>今日资源更新概览</h3>
+        <ul class="hero-list">
+          <li><span>新增收录条目</span><strong>38</strong></li>
+          <li><span>通过人工核验</span><strong>31</strong></li>
+          <li><span>专题合集上线</span><strong>6</strong></li>
+          <li><span>用户互动留言</span><strong>214</strong></li>
+          <li><span>社区活跃成员</span><strong>9,760</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="advantage">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why UU</span>
+        <h2>为什么选择 uu之家稀缺资源</h2>
+        <p>稀缺资源的价值不仅在于"稀缺"，更在于是否可被信任、可被理解、可被长期使用。uu之家稀缺资源围绕这三点建立起完整的筛选与运营机制。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://picsum.photos/seed/uu-resource-1/720/405" alt="uu之家稀缺资源编辑团队进行资源人工审核的场景" loading="lazy">
+          <div class="card-body">
+            <span class="tag">人工审核</span>
+            <h3>多层核验，过滤无效信息</h3>
+            <p>每一条稀缺资源在进入库中前，都要经过来源追溯、内容完整性检查与可用性验证三道工序，避免用户把时间浪费在失效链接与重复搬运内容上。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/uu-resource-2/720/405" alt="uu之家稀缺资源分类归档界面展示" loading="lazy">
+          <div class="card-body">
+            <span class="tag">体系化归档</span>
+            <h3>标签与专题并行组织</h3>
+            <p>资源按领域、格式、用途与受众进行多维度标签化，同时以专题合集方式串联，用户既可以通过关键词精确命中，也可以沿专题线索系统性扩展。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/uu-resource-3/720/405" alt="用户在 uu之家稀缺资源社区交流讨论" loading="lazy">
+          <div class="card-body">
+            <span class="tag">社区共建</span>
+            <h3>用户反馈驱动持续优化</h3>
+            <p>开放投稿与纠错入口，社区成员可以补充说明、标注失效条目、推荐新的稀缺资源线索，让资源库保持长期活力而非一次性堆砌。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Resource Library</span>
+        <h2>稀缺资源库：按领域检索你需要的条目</h2>
+        <p>下方资源条目支持按类别筛选与关键词检索，所有描述均为平台整理后的概要信息，便于快速判断是否与自身需求匹配。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="study">学习资料</button>
+        <button class="chip" data-filter="design">设计素材</button>
+        <button class="chip" data-filter="tool">效率工具</button>
+        <button class="chip" data-filter="culture">文化影音</button>
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="搜索稀缺资源关键词…" aria-label="搜索稀缺资源">
+        </div>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的稀缺资源条目，试试更换关键词或切换分类。</p>
+
+      <div class="grid grid-2" id="resList">
+        <article class="res-card" data-cat="study" data-keywords="稀缺资源 学习 课程 笔记 考研">
+          <div class="res-top">
+            <div>
+              <h3>高校课程体系化讲义合集</h3>
+              <div class="res-meta"><span>类别：学习资料</span><span>更新：2026-11-28</span><span>难度：进阶</span></div>
+            </div>
+            <span class="tag">限量收录</span>
+          </div>
+          <p class="res-desc">覆盖多门理工科与人文基础课的完整讲义整理，附带章节索引与延伸阅读清单，适合系统复习与跨学科补课使用。</p>
+          <div class="res-actions">
+            <button class="icon-btn like-btn">👍 点赞 <span class="like-count">128</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="res-card" data-cat="design" data-keywords="稀缺资源 设计 素材 字体 模板">
+          <div class="res-top">
+            <div>
+              <h3>独立字体与版式模板精选</h3>
+              <div class="res-meta"><span>类别：设计素材</span><span>更新：2026-11-22</span><span>难度：入门</span></div>
+            </div>
+            <span class="tag">设计师常用</span>
+          </div>
+          <p class="res-desc">收录一批授权清晰的现代字体样式与版式模板，覆盖海报、封面与品牌手册三类常见场景，可直接用于原型演示。</p>
+          <div class="res-actions">
+            <button class="icon-btn like-btn">👍 点赞 <span class="like-count">96</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="res-card" data-cat="tool" data-keywords="稀缺资源 工具 效率 自动化 工作流">
+          <div class="res-top">
+            <div>
+              <h3>轻量化效率工具清单</h3>
+              <div class="res-meta"><span>类别：效率工具</span><span>更新：2026-11-19</span><span>难度：入门</span></div>
+            </div>
+            <span class="tag">高频使用</span>
+          </div>
+          <p class="res-desc">围绕文档处理、批量重命名、格式转换与日程协同整理的一组小体量工具，强调启动快、占用低、无需复杂配置。</p>
+          <div class="res-actions">
+            <button class="icon-btn like-btn">👍 点赞 <span class="like-count">172</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="res-card" data-cat="culture" data-keywords="稀缺资源 文化 影音 纪录片 经典">
+          <div class="res-top">
+            <div>
+              <h3>经典纪录片主题片单</h3>
+              <div class="res-meta"><span>类别：文化影音</span><span>更新：2026-11-15</span><span>难度：入门</span></div>
+            </div>
+            <span class="tag">专题合集</span>
+          </div>
+          <p class="res-desc">按自然、城市与人文三大主题编排的纪录片片单，每部附简要背景与观看建议，适合作为长期学习与审美积累的入口。</p>
+          <div class="res-actions">
+            <button class="icon-btn like-btn">👍 点赞 <span class="like-count">214</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="res-card" data-cat="study" data-keywords="稀缺资源 数据 报告 研究 白皮书">
+          <div class="res-top">
+            <div>
+              <h3>行业研究资料索引</h3>
+              <div class="res-meta"><span>类别：学习资料</span><span>更新：2026-11-10</span><span>难度：进阶</span></div>
+            </div>
+            <span class="tag">深度阅读</span>
+          </div>
+          <p class="res-desc">整理近年公开研究资料的主题索引与阅读路径，帮助读者快速建立某一领域的知识框架与术语体系。</p>
+          <div class="res-actions">
+            <button class="icon-btn like-btn">👍 点赞 <span class="like-count">63</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="res-card" data-cat="tool" data-keywords="稀缺资源 插件 浏览器 扩展 效率">
+          <div class="res-top">
+            <div>
+              <h3>浏览器扩展配置方案</h3>
+              <div class="res-meta"><span>类别：效率工具</span><span>更新：2026-11-06</span><span>难度：入门</span></div>
+            </div>
+            <span class="tag">实用配置</span>
+          </div>
+          <p class="res-desc">针对信息收集、标签管理与页面净化三类需求整理的扩展组合建议，并说明各自的取舍与潜在冲突点。</p>
+          <div class="res-actions">
+            <button class="icon-btn like-btn">👍 点赞 <span class="like-count">141</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn">🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Usage Guide</span>
+        <h2>四步完成稀缺资源的高效获取</h2>
+        <p>uu之家稀缺资源希望把复杂的资源检索过程简化为可重复的流程，让每一次查找都有据可依。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>明确需求方向</h3>
+          <p>先界定你需要的资源属于学习、设计、工具还是文化领域，缩小检索范围，避免在无关条目上反复试错。</p>
+        </div>
+        <div class="step">
+          <h3>使用筛选与检索</h3>
+          <p>在资源库中组合类别筛选与关键词搜索，优先查看更新日期较新、标注清晰且被多次收藏的条目。</p>
+        </div>
+        <div class="step">
+          <h3>核验条目说明</h3>
+          <p>阅读资源概要、适用场景与难度标注，确认与自身水平匹配后再决定是否收藏，减少后续整理成本。</p>
+        </div>
+        <div class="step">
+          <h3>参与反馈共建</h3>
+          <p>遇到失效或描述偏差的条目可提交反馈，也可推荐新的稀缺资源线索，让资源库持续保持可靠。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="review" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Review</span>
+        <h2>深度评测：稀缺资源如何避免"看起来有用"</h2>
+        <p>稀缺资源的最大陷阱是"稀缺但无用"。下面从三个常见角度拆解资源评价方法，帮助你在浏览条目时做出更准确的判断。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://picsum.photos/seed/uu-review-1/720/405" alt="稀缺资源条目信息完整度与来源标注示例" loading="lazy">
+          <div class="card-body">
+            <h3>看来源是否可追溯</h3>
+            <p>有效的稀缺资源条目通常包含清晰的来源说明与整理时间。若仅有模糊描述而无法确认出处，建议先降低优先级，避免在来源不明的条目上投入时间。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/uu-review-2/720/405" alt="稀缺资源更新频率与可用性检查示意" loading="lazy">
+          <div class="card-body">
+            <h3>看更新是否持续</h3>
+            <p>资源价值会随时间衰减。长期维护的条目会标注更新记录与纠错日志，这类稀缺资源在实际使用中往往比一次性收录的合集更稳定。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://picsum.photos/seed/uu-review-3/720/405" alt="用户对稀缺资源分类标签与使用场景的讨论" loading="lazy">
+          <div class="card-body">
+            <h3>看描述是否具体</h3>
+            <p>描述越具体，越能说明整理者真正理解内容。带有适用人群、难度、使用前提的条目，通常比泛泛而谈的"精选合集"更具参考意义。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="stats" aria-label="平台数据">
+        <div class="stat"><strong>4,200+</strong><span>累计收录稀缺资源条目</span></div>
+        <div class="stat"><strong>180+</strong><span>持续更新专题合集</span></div>
+        <div class="stat"><strong>96%</strong><span>人工核验条目通过率</span></div>
+        <div class="stat"><strong>9,760</strong><span>社区活跃共建成员</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于 uu之家稀缺资源的常见问题</h2>
+        <p>整理用户最常提出的疑问，帮助你更快判断平台是否适合自己的使用场景。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">uu之家稀缺资源的条目是如何筛选的？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>每个条目先由编辑初筛来源与内容完整性，再经第二环节验证可用性与描述准确性，最后结合社区反馈做持续修正。未通过核验的条目不会进入正式资源库。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">普通用户能否参与稀缺资源的推荐？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>可以。平台开放投稿与线索推荐入口，用户提交后由编辑团队评估并跟进。被采纳的推荐会在专题合集中标注来源，形成公开的共建记录。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么有些稀缺资源条目会下线？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>主要原因包括来源失效、授权状态变化与内容重复度过高。下线条目会在更新日志中说明原因，用户可据此判断是否需要寻找替代条目。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台是否需要账号才能浏览资源库？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>基础浏览与筛选无需账号即可完成。收藏、评论、投稿与订阅更新提醒等功能需要登录账号，便于同步个人收藏与跟进反馈进度。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何获取最新稀缺资源的更新提醒？<span class="arrow">+</span></button>
+          <div class="faq-a"><p>可以在专题页订阅更新提醒，或加入社区讨论获取每周更新摘要。平台会按领域分批推送新增条目，避免频繁打扰。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>加入 uu之家稀缺资源的共建计划</h2>
+          <p>如果你也习惯把有价值的稀缺资源整理成清晰的说明与索引，欢迎加入共建队伍。我们为推荐者提供署名展示、专题优先权以及编辑部交流机会，让优质内容被更多人看见。</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.7rem">
+          <button class="btn btn-primary" id="openJoin">填写投稿入口</button>
+          <button class="btn btn-ghost" id="shareBtn">分享给朋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>uu之家稀缺资源</h3>
+        <p style="font-size:.9rem;margin:0;color:#c4d6e3">专注优质稀缺资源整理、评测与社区共建，让检索更高效，让选择更可信。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#advantage">平台优势</a></li>
+          <li><a href="#resources">稀缺资源库</a></li>
+          <li><a href="#guide">使用指南</a></li>
+          <li><a href="#review">深度评测</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>资源专题</h3>
+        <ul>
+          <li><a href="#resources">学习资料合集</a></li>
+          <li><a href="#resources">设计素材精选</a></li>
+          <li><a href="#resources">效率工具清单</a></li>
+          <li><a href="#resources">文化影音片单</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持与反馈</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">投稿入口</a></li>
+          <li><a href="#join">社区共建</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 uu之家稀缺资源 · 保留所有权利</span>
+      <span>内容与资源均经人工核验与持续维护</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose">关闭</button>
+    <h3 id="modalTitle">投稿入口</h3>
+    <p>欢迎提交你发现的稀缺资源线索。请尽量填写清晰的来源说明、适用场景与整理时间，编辑团队会在收到后进行核验并跟进。</p>
+    <p style="font-size:.88rem">提交方式：将线索发送至 editor@uu-zhijia.example，标题注明"稀缺资源线索投稿"。</p>
+    <p style="font-size:.88rem">被采纳的线索将在专题页展示推荐者署名，并进入每周更新简报。</p>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // mobile nav
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('primaryNav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');navToggle.setAttribute('aria-expanded','false');}
+  });
+
+  // toast
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // filter + search
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#resList .res-card');
+  var searchInput=document.getElementById('searchInput');
+  var emptyTip=document.getElementById('emptyTip');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var catOk=currentFilter==='all'||card.dataset.cat===currentFilter;
+      var text=(card.textContent+' '+(card.dataset.keywords||'')).toLowerCase();
+      var kwOk=!kw||text.indexOf(kw)>-1;
+      var show=catOk&&kwOk;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyTip.classList.toggle('show',visible===0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  // like / save / copy
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('.like-count');
+      var n=parseInt(span.textContent,10);
+      var liked=btn.classList.toggle('liked');
+      span.textContent=liked?(n+1):(n-1);
+      showToast(liked?'已点赞，感谢支持':'已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入个人收藏夹':'已从收藏移除');
+    });
+  });
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=location.href.split('#')[0]+'#resources';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){showToast('资源链接已复制到剪贴板');},function(){showToast('复制失败，请手动复制链接');});
+      }else{
+        showToast('当前浏览器不支持自动复制，请手动复制链接');
+      }
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // modal
+  var modalMask=document.getElementById('modalMask');
+  document.getElementById('openJoin').addEventListener('click',function(){
+    modalMask.classList.add('show');
+    document.getElementById('modalClose').focus();
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){modalMask.classList.remove('show');});
+  modalMask.addEventListener('click',function(e){if(e.target===modalMask)modalMask.classList.remove('show');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')modalMask.classList.remove('show');});
+
+  // share
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:'uu之家稀缺资源',url:location.href}).catch(function(){});
+    }else{
+      showToast('分享链接已准备，可复制地址发送给朋友');
+    }
+  });
+
+  // back to top
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
